@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // directUrl = env("DIRECT_URL")  ← Uncomment ONLY when using NeonDB (cloud)
+  // NeonDB uses a connection pooler that blocks Prisma migrations.
+  // For local Docker Postgres this is not needed and must stay commented out.
+}
+
+// ─── Model 1: Evaluation ────────────────────────────────────────────────────
+// One row per risk evaluation. Stores the full pipeline output.
+model Evaluation {
+  id               String         @id
+  // eval_<ulid> — e.g. eval_01JY8X7X0VQ9KQ0A1PZ5D7YH4A
+
+  flagKey          String         @map("flag_key")
+  // e.g. "checkout-v2-enabled"
+
+  serviceKey       String         @map("service_key")
+  // e.g. "checkout-api"
+
+  environment      String
+  // 'production' | 'staging'
+
+  triggerSource    String         @map("trigger_source")
+  // 'manual' | 'webhook'
+
+  windowHours      Int            @default(6) @map("window_hours")
+  // lookback window used in the Coral query
+
+  riskScore        Int            @map("risk_score")
+  // 0–100
+
+  verdict          String
+  // 'SAFE' | 'PARTIAL_ROLLOUT' | 'WARN' | 'BLOCK'
+
+  confidence       Decimal        @db.Decimal(4, 3)
+  // 0.600–1.000
+
+  summary          String
+  // LLM-generated 2–3 sentence plain English explanation
+
+  coralSql         String         @map("coral_sql")
+  // exact SQL string executed against Coral
+
+  coralExecutionMs Int            @map("coral_execution_ms")
+  // milliseconds taken for the Coral query to return
+
+  coralCacheHit    Boolean        @default(false) @map("coral_cache_hit")
+  // true when this evaluation was served from the Coral result cache
+
+  evidence         Json
+  // EvidenceItem[] — one item per source that returned signal
+
+  timeline         Json?
+  // TimelineEvent[] — ordered events for the timeline strip
+
+  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz()
+
+  interventions    Intervention[]
+
+  @@index([serviceKey])
+  @@index([flagKey])
+  @@index([createdAt])
+  @@index([verdict])
+  @@map("evaluations")
+}
+
+// ─── Model 2: Intervention ──────────────────────────────────────────────────
+// Records the autonomous action taken for BLOCK/WARN verdicts.
+model Intervention {
+  id            String     @id
+  // int_<ulid>
+
+  evaluationId  String     @map("evaluation_id")
+
+  action        String
+  // 'pause_rollout' | 'block_change' | 'notify_only'
+
+  status        String
+  // 'simulated' | 'applied' | 'skipped'
+
+  dryRun        Boolean    @default(true) @map("dry_run")
+  // Always true in current version
+
+  message       String
+  // Human-readable explanation of what happened
+
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz()
+
+  evaluation    Evaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+
+  @@map("interventions")
+}
+
+// ─── Model 3: AuditLog ──────────────────────────────────────────────────────
+// Append-only event log. One row per significant system action.
+model AuditLog {
+  id            String   @id
+  // aud_<ulid>
+
+  evaluationId  String   @map("evaluation_id")
+  // references Evaluation.id (no FK — audit log survives if evaluation deleted)
+
+  eventType     String   @map("event_type")
+  // 'evaluation_created' | 'alert_sent' | 'intervention_triggered' | 'webhook_received'
+
+  payload       Json
+  // Source-specific details
+
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("audit_log")
+}
