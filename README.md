@@ -12,6 +12,8 @@
 [![Groq](https://img.shields.io/badge/LLM-Groq-f97316?style=flat-square)](https://groq.com)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
+#### 🚀 [Live UI Platform](https://coralops.riturajdey.dev/) | 📖 [Interactive Documentation](https://coralops.riturajdey.dev/docs) | 🎬 [Watch Demo video](https://youtu.be/LI4anvh4UB0)
+
 </div>
 
 ---

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { ArrowRight, ShieldAlert, Zap, Lock, Activity, Eye, Play } from 'lucide-react'
+import { ArrowRight, ShieldAlert, Zap, Lock, Activity, Eye, Play, X } from 'lucide-react'
 
 const SQL_QUERY = `-- Join 5 disconnected SaaS platforms in one SQL query\nSELECT g.title, s.error_message, sp.name\nFROM github.pull_requests g\nJOIN sentry.issues s ON s.first_seen >= g.merged_at\nJOIN pagerduty.incidents p ON p.status = 'triggered'\nJOIN statuspage.incidents sp ON sp.status != 'resolved'\nWHERE s.level = 'fatal';`
 
@@ -52,6 +52,7 @@ function TypewriterCode() {
 
 export default function LandingPage() {
   const navigate = useNavigate()
+  const [isVideoOpen, setIsVideoOpen] = useState(false)
 
   return (
     <div className="min-h-screen bg-background text-text overflow-hidden font-sans">
@@ -117,6 +118,7 @@ export default function LandingPage() {
                 <ArrowRight size={16} className="opacity-70 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
               </button>
               <button
+                onClick={() => setIsVideoOpen(true)}
                 className="group px-7 py-3.5 rounded-md bg-transparent border border-border text-text text-sm font-bold flex items-center justify-center gap-2 hover:bg-surface2 transition-all"
               >
                 <Play size={14} className="fill-current opacity-70 group-hover:opacity-100 transition-opacity" />
@@ -345,6 +347,38 @@ export default function LandingPage() {
           <a href="#" className="hover:text-text transition-colors">Terms</a>
         </div>
       </footer>
+
+      {/* ── Video Modal Player ── */}
+      {isVideoOpen && (
+        <div 
+          onClick={() => setIsVideoOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-md transition-all duration-300 cursor-zoom-out"
+        >
+          {/* Close Button */}
+          <button 
+            onClick={(e) => { e.stopPropagation(); setIsVideoOpen(false); }}
+            className="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors p-2.5 rounded-full bg-white/10 hover:bg-white/20 z-[110] cursor-pointer"
+            title="Close"
+          >
+            <X size={20} />
+          </button>
+          
+          {/* Video Container (16:9 aspect ratio) */}
+          <div 
+            className="w-full max-w-[90vw] md:max-w-[80vw] lg:max-w-[70vw] xl:max-w-[60vw] aspect-video rounded-xl overflow-hidden shadow-2xl border border-[#3A3A3A] bg-black transform scale-100 animate-zoom-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <iframe
+              src="https://www.youtube.com/embed/LI4anvh4UB0?autoplay=1&rel=0"
+              title="CoralOps Product Demo"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="w-full h-full"
+            />
+          </div>
+        </div>
+      )}
 
     </div>
   )
