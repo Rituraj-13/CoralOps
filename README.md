@@ -202,7 +202,7 @@ CoralOps/
 │           ├── InterventionPanel.tsx   # Autonomous action log
 │           └── LlmSummary.tsx          # AI explanation panel
 │
-├── vulnerable-target-app/    # Demo checkout-api service (fires real Sentry errors)
+├── checkout-api/         # Demo checkout-api service (fires real Sentry errors)
 └── statuspage.yaml           # Custom Coral source spec for Statuspage.io
 ```
 
@@ -279,6 +279,7 @@ GROQ_API_KEY=
 
 LAUNCHDARKLY_API_KEY=
 GITHUB_TOKEN=
+GITHUB_OWNER=
 PAGERDUTY_API_KEY=
 SENTRY_AUTH_TOKEN=
 
@@ -295,7 +296,7 @@ STATUSPAGE_API_KEY=
 STATUSPAGE_PAGE_ID=
 ```
 
-### `vulnerable-target-app/.env`
+### `checkout-api/.env`
 
 ```env
 LAUNCHDARKLY_SDK_KEY=sdk-...

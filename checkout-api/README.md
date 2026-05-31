@@ -44,12 +44,11 @@ When this service starts crashing, CoralOps detects the Sentry error spike, corr
 
 ## Setup
 
+Since `checkout-api` is packaged directly inside the CoralOps repository, you do not need to clone a separate repository. Simply navigate to the folder from the root of your cloned `CoralOps` workspace:
+
 ```bash
-git clone https://github.com/<your-username>/checkout-api.git
 cd checkout-api
-
 npm install
-
 cp .env.example .env
 ```
 

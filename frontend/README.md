@@ -31,7 +31,7 @@ Powered by **React 18, Vite 5, Tailwind CSS v3, and shadcn/ui**.
 |---|---|
 | **Coral SQL Transparency Panel** | Displays the exact SQL JOIN query executed against Coral, with brand-colored syntax highlighting for each of the 5 source tables. Shows cache hit status and execution time. |
 | **Risk Score Ring** | Animated SVG ring (0–100) whose stroke color matches the verdict: green (SAFE), blue (PARTIAL_ROLLOUT), amber (WARN), red (BLOCK). |
-| **Event Timeline** | Horizontal strip mapping events from all 5 sources (LaunchDarkly, GitHub, PagerDuty, Sentry, Statuspage.io) chronologically by offset from flag evaluation time. |
+| **Event Timeline** | Sleek vertical timeline mapping events from all 5 sources (LaunchDarkly, GitHub, PagerDuty, Sentry, Statuspage.io) chronologically leading up to the flag evaluation. |
 | **Evidence Grid** | Per-source evidence cards showing the signal label, value, and point contribution. |
 | **LLM Summary** | Groq-generated 2-3 sentence plain-English risk explanation with a glowing verdict border. |
 | **Animated Loading Screen** | Sequential checklist (8 steps) with live millisecond timer, covering all 5 Coral sources. |

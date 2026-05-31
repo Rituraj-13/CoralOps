@@ -23,7 +23,7 @@ Powered by **Express.js, Prisma, and Coral**.
 2. **Set up environment variables**
    ```bash
    cp .env.example .env
-   # Fill in: GROQ_API_KEY, SLACK_BOT_TOKEN, SLACK_CHANNEL_ID,
+   # Fill in: GROQ_API_KEY, GITHUB_OWNER, SLACK_BOT_TOKEN, SLACK_CHANNEL_ID,
    # CORAL_CONFIG_DIR, and optionally STATUSPAGE_API_KEY / STATUSPAGE_PAGE_ID
    # and LAUNCHDARKLY_API_KEY for live autonomous intervention.
    ```
