@@ -64,7 +64,7 @@ export default function LandingPage() {
         </div>
         <nav className="hidden md:flex gap-8 text-sm font-medium text-text-muted">
           <Link to="/docs" className="hover:text-text transition-colors">Documentation</Link>
-          <a href="https://github.com/rituraj/CoralOps" target="_blank" rel="noopener noreferrer" className="hover:text-text transition-colors">GitHub</a>
+          <a href="https://github.com/Rituraj-13/CoralOps" target="_blank" rel="noopener noreferrer" className="hover:text-text transition-colors">GitHub</a>
           <a href="https://withcoral.com" target="_blank" rel="noopener noreferrer" className="hover:text-text transition-colors">Coral</a>
         </nav>
         <button
@@ -120,7 +120,7 @@ export default function LandingPage() {
                 className="group px-7 py-3.5 rounded-md bg-transparent border border-border text-text text-sm font-bold flex items-center justify-center gap-2 hover:bg-surface2 transition-all"
               >
                 <Play size={14} className="fill-current opacity-70 group-hover:opacity-100 transition-opacity" />
-                Watch 2-Min Demo
+                Watch Demo
               </button>
             </div>
           </div>
@@ -323,7 +323,10 @@ export default function LandingPage() {
               Launch Dashboard
               <ArrowRight size={16} className="opacity-70 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
             </button>
-            <button className="group px-8 py-4 rounded-lg bg-surface2 border border-border text-text font-bold text-sm hover:border-text-muted transition-all flex items-center justify-center gap-2">
+            <button
+              onClick={() => window.open('https://github.com/Rituraj-13/CoralOps', '_blank')}
+              className="group px-8 py-4 rounded-lg bg-surface2 border border-border text-text font-bold text-sm hover:border-text-muted transition-all flex items-center justify-center gap-2"
+            >
               <img src="/github-icon.svg" alt="" className="h-[18px] w-[18px] opacity-70 group-hover:opacity-100 transition-opacity invert" />
               View on GitHub
             </button>

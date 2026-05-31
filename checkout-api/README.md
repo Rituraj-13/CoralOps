@@ -1,6 +1,6 @@
 # checkout-api
 
-A minimal Node.js service that simulates a high-traffic e-commerce checkout endpoint, designed to be used as the **target application** for [CoralOps](https://github.com/Rituraj-07/CoralOps) demos and integration testing.
+A minimal Node.js service that simulates a high-traffic e-commerce checkout endpoint, designed to be used as the **target application** for [CoralOps](https://github.com/Rituraj-13/CoralOps) demos and integration testing.
 
 This service does two real things:
 
@@ -129,4 +129,4 @@ This is commented out in the repository (the safe version is pushed to `main`). 
 
 ## Part of CoralOps
 
-This repository is the **target service** companion to [CoralOps](https://github.com/Rituraj-07/CoralOps) — an autonomous release intelligence platform that catches bad feature flag rollouts before they reach users.
+This repository is the **target service** companion to [CoralOps](https://github.com/Rituraj-13/CoralOps) — an autonomous release intelligence platform that catches bad feature flag rollouts before they reach users.

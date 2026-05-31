@@ -219,7 +219,7 @@ CoralOps/
 ### 1. Clone
 
 ```bash
-git clone https://github.com/<your-username>/CoralOps.git
+git clone https://github.com/Rituraj-13/CoralOps.git
 cd CoralOps
 ```
 

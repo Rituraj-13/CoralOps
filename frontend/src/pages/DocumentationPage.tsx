@@ -108,7 +108,7 @@ const DOCS_CONTENT: Record<string, {
         <h2 id="clone" className="text-2xl font-semibold text-text mt-12 mb-4">Clone the Repository</h2>
         <p>Start by cloning the CoralOps repository from GitHub to your local machine:</p>
         <TerminalBlock>
-          git clone https://github.com/Rituraj-07/CoralOps.git{'\n'}cd CoralOps
+          git clone https://github.com/Rituraj-13/CoralOps.git{'\n'}cd CoralOps
         </TerminalBlock>
         <p>Next, copy the example environment files for both the backend and frontend:</p>
         <TerminalBlock>
@@ -372,14 +372,14 @@ export default function DocumentationPage() {
 
         {/* Right side nav items (hidden on small mobile, visible on md+) */}
         <div className="hidden md:flex items-center gap-5 text-sm text-text-muted font-medium">
-          <a href="https://github.com/Rituraj-07/CoralOps" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          <a href="https://github.com/Rituraj-13/CoralOps" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white transition-colors">
             <img src="/github-icon.svg" alt="" className="w-3.5 h-3.5 invert opacity-70" /> GitHub
           </a>
         </div>
         
         {/* Mobile quick icons */}
         <div className="flex md:hidden items-center gap-4 text-text-muted">
-          <a href="https://github.com/Rituraj-07/CoralOps" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/Rituraj-13/CoralOps" target="_blank" rel="noopener noreferrer">
             <img src="/github-icon.svg" alt="" className="w-4 h-4 invert opacity-70 hover:opacity-100 transition-opacity" />
           </a>
         </div>

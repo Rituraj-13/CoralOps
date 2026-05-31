@@ -25,6 +25,17 @@ export interface RiskResult {
  *   60–79 → WARN
  *   80+   → BLOCK
  */
+function formatOffsetMinutes(offsetMin: number): string {
+  if (offsetMin === 0) return 'T-0'
+  const abs = Math.abs(offsetMin)
+  if (abs < 60) {
+    return `T-${abs}m`
+  }
+  const hours = Math.floor(abs / 60)
+  const mins = abs % 60
+  return mins > 0 ? `T-${hours}h ${mins}m` : `T-${hours}h`
+}
+
 export function computeRiskScore(data: ParsedCoralData, windowHours: number): RiskResult {
   let score = 0
   const evidence: EvidenceItem[] = []
@@ -65,7 +76,7 @@ export function computeRiskScore(data: ParsedCoralData, windowHours: number): Ri
 
     if (inc.incidentStartedAt) {
       timeline.push({
-        time: `T${offsetMin}min`,
+        time: formatOffsetMinutes(offsetMin),
         offsetMinutes: offsetMin,
         source: 'pagerduty',
         event: `Incident opened: ${inc.incidentTitle}`,
@@ -101,7 +112,7 @@ export function computeRiskScore(data: ParsedCoralData, windowHours: number): Ri
 
     if (pr.prMergedAt) {
       timeline.push({
-        time: `T${offsetMin}min`,
+        time: formatOffsetMinutes(offsetMin),
         offsetMinutes: offsetMin,
         source: 'github',
         event: `PR merged: ${pr.prTitle} (+${pr.prAdditions} lines)`,
@@ -139,7 +150,7 @@ export function computeRiskScore(data: ParsedCoralData, windowHours: number): Ri
 
     if (err.errorLastSeen) {
       timeline.push({
-        time: `T${offsetMin}min`,
+        time: formatOffsetMinutes(offsetMin),
         offsetMinutes: offsetMin,
         source: 'sentry',
         event: `${err.errorLevel === 'fatal' ? 'Fatal' : ''} error spike: ${err.errorTitle} ×${err.errorFrequency}`.trim(),
@@ -180,7 +191,7 @@ export function computeRiskScore(data: ParsedCoralData, windowHours: number): Ri
 
     if (sp.spCreatedAt) {
       timeline.push({
-        time: `T${offsetMin}min`,
+        time: formatOffsetMinutes(offsetMin),
         offsetMinutes: offsetMin,
         source: 'statuspage',
         event: `Infra incident: ${sp.spName} (${sp.spStatus})`,
