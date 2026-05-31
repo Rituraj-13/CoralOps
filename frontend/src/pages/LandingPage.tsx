@@ -62,10 +62,10 @@ export default function LandingPage() {
           <ShieldAlert size={22} className="text-text" />
           <span className="font-bold text-lg tracking-tight">CoralOps</span>
         </div>
-        <nav className="hidden md:flex gap-8 text-sm font-medium text-text-muted">
+        <nav className="flex gap-4 md:gap-8 text-sm font-medium text-text-muted">
           <Link to="/docs" className="hover:text-text transition-colors">Documentation</Link>
-          <a href="https://github.com/Rituraj-13/CoralOps" target="_blank" rel="noopener noreferrer" className="hover:text-text transition-colors">GitHub</a>
-          <a href="https://withcoral.com" target="_blank" rel="noopener noreferrer" className="hover:text-text transition-colors">Coral</a>
+          <a href="https://github.com/Rituraj-13/CoralOps" target="_blank" rel="noopener noreferrer" className="hidden md:inline hover:text-text transition-colors">GitHub</a>
+          <a href="https://withcoral.com" target="_blank" rel="noopener noreferrer" className="hidden md:inline hover:text-text transition-colors">Coral</a>
         </nav>
         <button
           onClick={() => navigate('/dashboard')}

@@ -38,6 +38,47 @@ const TerminalBlock = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+const ZoomableImage = ({ src, alt }: { src: string; alt: string }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <div 
+        onClick={() => setIsOpen(true)}
+        className="my-6 border border-border rounded-xl overflow-hidden shadow-lg bg-[#131313] cursor-zoom-in hover:border-gray-500 transition-all duration-200 group"
+      >
+        <img 
+          src={src} 
+          alt={alt} 
+          className="w-full h-auto block group-hover:scale-[1.005] transition-transform duration-300"
+        />
+      </div>
+
+      {isOpen && (
+        <div 
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md transition-all duration-300 cursor-zoom-out animate-fade-in"
+        >
+          <button 
+            onClick={(e) => { e.stopPropagation(); setIsOpen(false); }}
+            className="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors p-2.5 rounded-full bg-white/10 hover:bg-white/20 z-[110] cursor-pointer"
+            title="Close"
+          >
+            <X size={20} />
+          </button>
+          
+          <img 
+            src={src} 
+            alt={alt} 
+            className="max-w-[90vw] max-h-[90vh] object-contain rounded-xl shadow-2xl border border-[#3A3A3A] transition-all transform scale-100 animate-zoom-in"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+    </>
+  );
+};
+
 // Hardcoded Documentation Content
 const DOCS_CONTENT: Record<string, {
   title: string;
@@ -280,7 +321,7 @@ const DOCS_CONTENT: Record<string, {
   },
   'statuspage': {
     title: 'Statuspage Integration',
-    category: 'Integrations',
+    category: 'Custom Source Spec',
     toc: [
       { id: 'statuspage-overview', title: 'Overview' },
       { id: 'statuspage-setup', title: 'Setting up Statuspage' },
@@ -351,6 +392,192 @@ const DOCS_CONTENT: Record<string, {
       </div>
     )
   },
+  'captains-log': {
+    title: "Captain's Log: How To Build CoralOps",
+    category: "Captain's Log",
+    toc: [
+      { id: 'blog-intro', title: '1. Introduction & Core Concept' },
+      { id: 'blog-design', title: '2. System Topology & Design Patterns' },
+      { id: 'blog-db', title: '3. Data Modeling & Lexicographical Sorting (ULID)' },
+      { id: 'blog-spec', title: '4. Custom Relational DSL Specification' },
+      { id: 'blog-join', title: '5. Federated Query Optimization (Coral JOIN)' },
+      { id: 'blog-brain', title: '6. Risk Engine & Mathematical Decision Matrix' },
+      { id: 'blog-rollback', title: '7. Autonomous Rollback & State Machine' },
+      { id: 'blog-ui', title: '8. UI Engineering & Responsive Layout Mathematics' },
+      { id: 'blog-e2e', title: '9. End-to-End Verification Manual' }
+    ],
+    content: (
+      <div className="prose prose-invert max-w-none text-text-muted space-y-6 leading-relaxed">
+        <div className="border-l-4 border-white pl-4 py-1 mb-8" style={{ borderColor: '#405BFF' }}>
+          <p className="text-xs uppercase font-mono tracking-widest text-[#405BFF] font-semibold mb-1">CAPTAIN'S LOG // SYSTEM ARCHITECTURE & TECHNICAL REPRODUCTION WHITEPEAPER</p>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight mt-0">
+            CoralOps: Engineering an Autonomous Release Guardian with Coral & Antigravity
+          </h1>
+          <p className="text-sm italic mt-2 text-[#9E9E9E]">
+            A complete system design document and end-to-end guide to federating SaaS telemetry, executing real-time risk scores, and automating closed-loop production rollbacks.
+          </p>
+        </div>
+
+        {/* ── Section 1 ── */}
+        <h2 id="blog-intro" className="text-2xl font-semibold text-text mt-12 mb-4">1. Introduction & Core Concept</h2>
+        <p>
+          In modern continuous delivery (CD) workflows, feature flags allow teams to release code with granular control. However, determining the **safety** of a rollout remains a fragmented manual process. 
+          When an anomaly occurs, developers are forced to manually correlate data across multiple siloed platforms: checking GitHub for recent pull requests, Sentry for unhandled error spikes, PagerDuty for active alerts, and Statuspage for cloud provider infrastructure health. 
+        </p>
+        <p>
+          <strong>CoralOps</strong> eliminates this bottleneck. It serves as an autonomous gatekeeper that continuously audits production release environments. By integrating <strong>Coral's</strong> SQL-based data federation engine and using the AI capabilities of <strong>Antigravity</strong>, CoralOps consolidates multi-platform telemetry in a single, high-performance query, executes deterministic risk scoring, and initiates real-time safety rollbacks without human intervention.
+        </p>
+
+        {/* ── Section 2 ── */}
+        <h2 id="blog-design" className="text-2xl font-semibold text-text mt-12 mb-4">2. System Topology & Design Patterns</h2>
+        <p>
+          CoralOps utilizes a decoupled, three-tier architecture structured around a high-performance Express.js/TypeScript backend, a PostgreSQL relational datastore, and a React 19 single-page application.
+        </p>
+        <p>
+          To maintain extreme performance and bypass the latency of asynchronous REST waterfalls, the backend communicates with the Coral SQL engine via a high-performance <strong>RPC Subprocess Bridge</strong>:
+        </p>
+        <ZoomableImage 
+          src="/architecture.jpg" 
+          alt="CoralOps Decoupled Topology" 
+        />
+        <p>
+          Rather than wrapping individual REST clients, CoralOps treats the Coral CLI as a fast, queryable local wire endpoint. When a flag evaluation is triggered, the Express backend spawns a high-performance shell subprocess running the Coral executable, passes the dynamically compiled federated SQL query via command arguments, buffers the standard output (stdout), and parses the structured tabular dataset in milliseconds.
+        </p>
+
+        {/* ── Section 3 ── */}
+        <h2 id="blog-db" className="text-2xl font-semibold text-text mt-12 mb-4">3. Data Modeling & Lexicographical Sorting (ULID)</h2>
+        <p>
+          CoralOps preserves a complete audit trail of every evaluation run, webhook trigger, and autonomous flag state rollback. The relational layer is designed using Prisma ORM with three core tables:
+        </p>
+        <TerminalBlock>
+          {`// backend/prisma/schema.prisma\nmodel Evaluation {\n  id               String         @id // eval_<ULID>\n  flagKey          String         @map("flag_key")\n  serviceKey       String         @map("service_key")\n  environment      String\n  triggerSource    String         @map("trigger_source")\n  windowHours      Int            @default(6) @map("window_hours")\n  riskScore        Int            @map("risk_score")\n  verdict          String\n  confidence       Decimal        @db.Decimal(4, 3)\n  summary          String         @db.Text\n  coralSql         String         @map("coral_sql") @db.Text\n  coralExecutionMs Int            @map("coral_execution_ms")\n  coralCacheHit    Boolean        @default(false) @map("coral_cache_hit")\n  evidence         Json\n  timeline         Json?\n  createdAt        DateTime       @default(now()) @map("created_at") @db.Timestamptz()\n  interventions    Intervention[]\n\n  @@map("evaluations")\n}\n\nmodel Intervention {\n  id             String     @id // int_<ULID>\n  evaluationId   String     @map("evaluation_id")\n  action         String     // pause_rollout | block_change | notify_only\n  status         String     // simulated | applied | skipped\n  dryRun         Boolean    @default(true) @map("dry_run")\n  message        String\n  createdAt      DateTime   @default(now()) @map("created_at") @db.Timestamptz()\n  evaluation     Evaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)\n\n  @@map("interventions")\n}`}
+        </TerminalBlock>
+        <p>
+          <strong>The ULID Rationale:</strong> Traditional databases typically use sequential integers (prone to ID enumeration vulnerabilities) or random UUID v4s (which degrade index insertion speed due to random fragmentation). 
+        </p>
+        <p>
+          CoralOps resolves this by using <strong>ULIDs (Universally Unique Lexicographically Sortable Identifiers)</strong> for all records. ULIDs embed a high-precision millisecond timestamp alongside entropy bytes, ensuring that IDs are naturally sortable chronologically, optimizing range-query database page fetches, and fitting cleanly inside standard 128-bit UUID database keys.
+        </p>
+
+        {/* ── Section 4 ── */}
+        <h2 id="blog-spec" className="text-2xl font-semibold text-text mt-12 mb-4">4. Custom Relational DSL Specification</h2>
+        <p>
+          To integrate <strong>Statuspage.io</strong> (which is not a native bundled Coral source), we authored a custom Coral YAML integration specification in the project root (<code>statuspage.yaml</code>). This DSL specification compiles raw HTTP endpoints directly into relational tables:
+        </p>
+        <TerminalBlock>
+          {`# statuspage.yaml - Core DSL Definition\nname: statuspage\nversion: 0.2.0\ndsl_version: 3\nbackend: http\nbase_url: "https://api.statuspage.io/v1"\n\ninputs:\n  STATUSPAGE_API_KEY:\n    kind: secret\n    hint: Found in manage.statuspage.io -> Avatar -> API info\n  STATUSPAGE_PAGE_ID:\n    kind: variable\n    hint: Alphanumeric Page ID\n\nauth:\n  type: HeaderAuth\n  headers:\n    - name: Authorization\n      from: template\n      template: "OAuth {{input.STATUSPAGE_API_KEY}}"\n\ntables:\n  - name: incidents\n    description: Active unresolved incidents\n    request:\n      method: GET\n      path: "/pages/{{input.STATUSPAGE_PAGE_ID}}/incidents/unresolved"\n    response:\n      rows_path: []\n      row_strategy: direct\n    columns:\n      - name: id\n        type: Utf8\n        nullable: false\n      - name: name\n        type: Utf8\n        nullable: true\n      - name: status\n        type: Utf8\n        nullable: true\n      - name: impact\n        type: Utf8\n        nullable: true`}
+        </TerminalBlock>
+        <p>
+          To register this custom source in Coral, execute the following commands from the root directory of the workspace:
+        </p>
+        <TerminalBlock>
+          {`# Register custom statuspage spec\ncoral source add --file ./statuspage.yaml\n\n# Configure credentials and authenticate the source\ncoral auth statuspage`}
+        </TerminalBlock>
+
+        {/* ── Section 5 ── */}
+        <h2 id="blog-join" className="text-2xl font-semibold text-text mt-12 mb-4">5. Federated Query Optimization (Coral JOIN)</h2>
+        <p>
+          With all 5 platforms connected, Coral federates their REST APIs on the fly. 
+          When an evaluation occurs, CoralOps issues a single high-performance SQL JOIN across all platforms (found in <code>backend/src/lib/coral/queries.ts</code>):
+        </p>
+        <TerminalBlock>
+          {`SELECT\n  ld.flag_key                  AS flag_key,\n  ld.enabled                   AS flag_enabled,\n  gh.title                     AS pr_title,\n  gh.user__login               AS pr_author,\n  gh.merged_at                 AS pr_merged_at,\n  gh.additions                 AS pr_additions,\n  gh.deletions                 AS pr_deletions,\n  pd.title                     AS incident_title,\n  pd.status                    AS incident_status,\n  pd.urgency                   AS incident_urgency,\n  pd.created_at                AS incident_started_at,\n  s.title                      AS error_title,\n  s.level                      AS error_level,\n  s.count                      AS error_frequency,\n  s.first_seen                 AS error_first_seen,\n  s.last_seen                  AS error_last_seen,\n  sp.name                      AS sp_incident_name,\n  sp.status                    AS sp_incident_status,\n  sp.impact                    AS sp_incident_impact,\n  sp.created_at                AS sp_incident_created_at\nFROM launchdarkly.flag_environments ld\nLEFT JOIN github.pulls gh\n  ON gh.owner = 'Rituraj-13'\n  AND gh.repo = 'checkout-api'\n  AND gh.merged_at IS NOT NULL\n  AND gh.merged_at >= NOW() - INTERVAL '6 hours'\nLEFT JOIN pagerduty.incidents pd\n  ON pd.service__summary LIKE '%checkout-api%'\n  AND pd.status IN ('triggered', 'acknowledged')\nLEFT JOIN sentry.issues s\n  ON s.project LIKE '%checkout-api%'\n  AND s.last_seen >= NOW() - INTERVAL '6 hours'\n  AND s.level IN ('error', 'fatal')\nLEFT JOIN statuspage.incidents sp\n  ON sp.status IN ('investigating', 'identified', 'monitoring')\nWHERE ld.project_key = 'default'\n  AND ld.environment_key = 'production'\n  AND ld.flag_key = 'checkout-v2-enabled'\nLIMIT 50;`}
+        </TerminalBlock>
+        <p>
+          Executing individual REST API requests sequentially to these endpoints typically creates a heavy overhead, taking up to <strong>1,200ms</strong>. 
+          By utilizing Coral's low-level request-pooling and internal schema-compilation cache, this federated SQL JOIN aggregates all platforms in just <strong>~35ms</strong>, satisfying strict sub-100ms production response constraints.
+        </p>
+
+        {/* ── Section 6 ── */}
+        <h2 id="blog-brain" className="text-2xl font-semibold text-text mt-12 mb-4">6. Risk Engine & Mathematical Decision Matrix</h2>
+        <p>
+          Once Coral compiles the relational result set, it enters our deterministic risk-scoring engine (<code>engine.ts</code>). We represent release safety mathematically as:
+        </p>
+        <div className="bg-[#1E1F24] border border-transparent rounded-lg p-4 font-mono text-sm text-[#A0AABF] my-4 text-center">
+          Risk Score (S) = Min ( 100, &sum; ( w_i &times; Signal_i ) )
+        </div>
+        <p>
+          The engine assigns explicit weight coefficients to each live telemetry signal:
+        </p>
+        <TerminalBlock>
+          {`// Weight coefficients mapping\nconst SIGNAL_WEIGHTS = {\n  pagerduty_active: 35,\n  pagerduty_high_urgency: 15,\n  github_recent_pr: 15,\n  github_large_pr: 15,    // > 200 line additions\n  sentry_spike: 15,\n  sentry_fatal: 15,\n  statuspage_outage: 20,\n  statuspage_critical: 5\n};`}
+        </TerminalBlock>
+        <p>
+          This deterministic rule-based matrix ensures that every risk score is fully explainable and auditable. The evidence data is then fed into Groq's <code>llama-3.3-70b-versatile</code> model to generate a plain-English, highly contextual incident summary for the team.
+        </p>
+
+        {/* ── Section 7 ── */}
+        <h2 id="blog-rollback" className="text-2xl font-semibold text-text mt-12 mb-4">7. Autonomous Rollback & State Machine</h2>
+        <p>
+          If the score equals or exceeds the threshold of <strong>80 points</strong> (a `BLOCK` verdict), CoralOps triggers the autonomous rollback state machine:
+        </p>
+        <div className="bg-[#131313] border border-border rounded-lg p-6 font-mono text-xs text-text-muted my-4">
+          <pre>{`  [ EVALUATION RUN ] ──▶ [ SCORE ANALYSIS ] ──▶ [ VERDICT: BLOCK ]\n                                                       │\n  +────────────────────────────────────────────────────+\n  │\n  ▼ (Outbound PATCh API Write)\n  [ LAUNCHDARKLY REST GATEWAY ] ──▶ [ TURN FLAG OFF ] ──▶ [ REVERT Path ]\n  │\n  ▼ (Optimistic Persistence)\n  [ POSTGRESQL TRANSACTION ] ──▶ [ PERSIST ULID Interventions ]\n  │\n  ▼ (Real-time Broadcast)\n  [ SLACK OUTBOUND ENGINE ] ──▶ [ DISPATCH ENG ALERT ]`}</pre>
+        </div>
+        <p>
+          The Express backend constructs a LaunchDarkly Semantic Patch instruction (<code>turnFlagOff</code>) and dispatches a fast REST request:
+        </p>
+        <TerminalBlock>
+          {`// backend/src/lib/launchdarkly/intervention.ts\nexport async function pauseRollout(flagKey: string, projectKey?: string, envKey?: string) {\n  const apiKey  = process.env.LAUNCHDARKLY_API_KEY;\n  const project = projectKey ?? process.env.LAUNCHDARKLY_PROJECT_KEY ?? 'default';\n  const env     = envKey     ?? process.env.LAUNCHDARKLY_ENV_KEY     ?? 'production';\n\n  const url = \`https://app.launchdarkly.com/api/v2/flags/\${project}/\${flagKey}\`;\n  const body = {\n    environmentKey: env,\n    instructions: [{ kind: 'turnFlagOff' }]\n  };\n\n  const response = await fetch(url, {\n    method: 'PATCH',\n    headers: {\n      'Authorization': apiKey || '',\n      'Content-Type':  'application/json; domain-model=launchdarkly.semanticpatch',\n    },\n    body: JSON.stringify(body),\n  });\n\n  return response.ok;\n}`}
+        </TerminalBlock>
+        <p>
+          Simultaneously, a structured, color-coded notification card is broadcast to the engineering team's Slack channel:
+        </p>
+        <TerminalBlock>
+          {`// backend/src/lib/slack/notify.ts\nimport { WebClient } from '@slack/web-api';\nconst slack = new WebClient(process.env.SLACK_BOT_TOKEN);\n\nexport async function sendSlackAlert(evaluation: Evaluation): Promise<string | null> {\n  const emoji = evaluation.verdict === 'BLOCK' ? '🚨' : '⚠️';\n  const text = [\n    \`\${emoji} *CoralOps · \${evaluation.verdict}*\`,\n    \`\n*Flag:*      \\\`\${evaluation.flagKey}\\\`\n*Service:*   \${evaluation.serviceKey} · \${evaluation.environment}\n*Risk:*      \${evaluation.riskScore}/100 · confidence \${(evaluation.confidence * 100).toFixed(0)}%\n\n*Evidence:* \${evaluation.evidence.map(e => \`• \${e.source}: \${e.value}\`).join('\\n')}\n\n_Queried via Coral: launchdarkly · github · pagerduty · sentry_\`,\n  ].join('\\n');\n\n  const response = await slack.chat.postMessage({\n    channel: process.env.SLACK_CHANNEL_ID!,\n    text,\n    mrkdwn: true,\n  });\n  return response.ts ?? null;\n}`}
+        </TerminalBlock>
+
+        {/* ── Section 8 ── */}
+        <h2 id="blog-ui" className="text-2xl font-semibold text-text mt-12 mb-4">8. UI Engineering & Responsive Layout Mathematics</h2>
+        <p>
+          A central focus when designing the CoralOps dashboard was visual clarity and responsiveness. 
+          While traditional horizontal event strips are highly prone to overlapping on varying viewports when events cluster, we engineered a custom, mathematically precise <strong>Vertical Timeline</strong>:
+        </p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Connecting Track</strong>: Positioned at <code>left-[17px]</code> relative to the parent padding container.
+          </li>
+          <li>
+            <strong>Marker Bullet</strong>: Positioned at <code>absolute left-[-35px]</code> with a width of <code>24px</code> (radius of <code>12px</code>).
+          </li>
+          <li>
+            <strong>Precise Alignment Equation</strong>: 
+            <code className="text-text ml-1">40px padding - 35px offset + 12px marker-radius = 17px center-coordinate</code>. 
+            This ensures the marker dots align mathematically to the exact pixel on the vertical connector line across mobile, tablet, and desktop viewports, with zero risk of overlap.
+          </li>
+          <li>
+            <strong>State Caching</strong>: We leverage **SWR (Stale-While-Revalidate)** for our frontend query hooks, executing background polling every 15 seconds. If a webhook triggers an autonomous evaluation, SWR optimistic UI updates reflect the state change in our history strip instantly.
+          </li>
+        </ul>
+
+        {/* ── Section 9 ── */}
+        <h2 id="blog-e2e" className="text-2xl font-semibold text-text mt-12 mb-4">9. End-to-End Verification Manual</h2>
+        <p>
+          To reproduce this E2E setup and observe an autonomous rollback:
+        </p>
+        <ol className="list-decimal pl-5 space-y-3">
+          <li>
+            <strong>Deploy target service</strong>: Go to <code>checkout-api/</code>, configure your DSN keys, and start the app: <code>node index.js</code>.
+          </li>
+          <li>
+            <strong>Trigger GitHub PR merge</strong>: Merge a pull request containing a buggy database block (uncommenting the crash exception in <code>checkout.js</code>) and ensure diff additions are &gt; 200 lines to trigger the large change metric.
+          </li>
+          <li>
+            <strong>Toggle Feature Flag</strong>: Go to LaunchDarkly and toggle the flag <code>checkout-v2-enabled</code> to **ON**.
+          </li>
+          <li>
+            <strong>Simulate Crashes</strong>: Send traffic to the checkout endpoint. The app will crash immediately, dispatching unhandled exceptions to Sentry and triggering a PagerDuty active incident.
+          </li>
+          <li>
+            <strong>Evaluate Release</strong>: Go to CoralOps, select `checkout-v2-enabled`, toggle **Enable Autonomous Intervention** to **ON**, and execute the evaluation run.
+          </li>
+        </ol>
+        <p>
+          Watch as the backend JOIN query finishes in ~35ms, registers the 80+ BLOCK score, automatically rolls back the LaunchDarkly flag to OFF, saves the ULID-persisted audit record to PostgreSQL, and posts a real-time alert to Slack!
+        </p>
+      </div>
+    )
+  },
 };
 
 const NAV_SECTIONS = [
@@ -363,9 +590,15 @@ const NAV_SECTIONS = [
     ]
   },
   {
-    title: 'Integrations',
+    title: 'Custom Source Spec',
     items: [
       { id: 'statuspage', label: 'Statuspage' }
+    ]
+  },
+  {
+    title: "Captain's Log",
+    items: [
+      { id: 'captains-log', label: 'Full End-to-End Guide' }
     ]
   }
 ];

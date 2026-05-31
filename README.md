@@ -127,29 +127,7 @@ Every evaluation, intervention, and webhook event is persisted in PostgreSQL wit
 
 ---
 
-## Architecture
-
-```
-┌────────────────────────────────────────────────────────────┐
-│                        CoralOps                            │
-│                                                            │
-│  React 19 + Vite        Express + TypeScript               │
-│  frontend (:5173)  ──▶  backend (:4000)                    │
-│                              │                             │
-│                         Coral CLI                          │
-│                    (shell-out subprocess)                  │
-│                    ┌─────────┴──────────┐                  │
-│              5-source SQL JOIN          │                  │
-│         LaunchDarkly · GitHub           │                  │
-│         PagerDuty · Sentry              │                  │
-│         Statuspage.io (custom spec)     │                  │
-│                    └─────────┬──────────┘                  │
-│                              │                             │
-│            ┌─────────────────┼──────────────┐             │
-│         Groq API        PostgreSQL       Slack API         │
-│       (AI summaries)  (Prisma ORM)   (WARN/BLOCK alerts)  │
-└────────────────────────────────────────────────────────────┘
-```
+![CoralOps Decoupled Topology](frontend/public/architecture.jpg)
 
 ---
 
@@ -161,6 +139,7 @@ Every evaluation, intervention, and webhook event is persisted in PostgreSQL wit
 | **Backend** | Node.js · Express · TypeScript · Zod · ULID |
 | **Database** | PostgreSQL (Docker) · Prisma ORM |
 | **LLM** | Groq SDK (llama-3.3-70b-versatile) |
+| **AI Coding Assistant** | Antigravity — Designed by the Google DeepMind team |
 | **Alerts** | Slack Web API (`@slack/web-api`) |
 | **Frontend** | React 19 · Vite · TypeScript · Tailwind CSS · Radix UI |
 | **Charts** | Recharts |
@@ -364,6 +343,7 @@ audit_log          — Append-only event log
 - **[Sentry](https://sentry.io)** — Error tracking signal source
 - **[Statuspage.io](https://www.statuspage.io)** — Infrastructure incident signal (custom Coral source spec)
 - **[Slack](https://slack.com)** — Alert delivery
+- **[Antigravity](https://deepmind.google)** — AI coding assistant by Google DeepMind (accelerated development & integration)
 
 ---
 
