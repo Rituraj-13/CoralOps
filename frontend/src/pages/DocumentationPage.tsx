@@ -49,15 +49,17 @@ const DOCS_CONTENT: Record<string, {
     title: 'Introduction to CoralOps',
     category: 'Get started',
     toc: [
-      { id: 'get-started', title: 'Get started' },
-      { id: 'why-coralops', title: 'Why CoralOps' },
-      { id: 'benchmark', title: 'Benchmark' },
-      { id: 'how-it-works', title: 'How CoralOps works' }
+      { id: 'essence', title: 'What is CoralOps?' },
+      { id: 'capabilities', title: 'Core Capabilities' },
+      { id: 'architecture-overview', title: 'Operational Architecture' },
+      { id: 'performance-benchmark', title: 'Performance Benchmark' }
     ],
     content: (
       <>
-        <p className="text-lg text-text-muted mb-8">
-          CoralOps is a single SQL interface for autonomous feature flag evaluations and incident response.
+        <p className="text-lg text-text-muted mb-8 leading-relaxed">
+          CoralOps is an enterprise-grade <strong className="text-text">Autonomous Release Intelligence & Guardian</strong> platform. 
+          By unifying feature flag rollouts, code deployment states, infrastructure stability, and error telemetry into a single queryable layer, 
+          CoralOps guards production environments against buggy releases—automating risk evaluation and executing safety interventions in real time.
         </p>
 
         <div className="w-full h-48 bg-surface border border-border rounded-xl mb-8 flex items-center justify-center relative overflow-hidden">
@@ -70,22 +72,41 @@ const DOCS_CONTENT: Record<string, {
         </div>
 
         <div className="prose prose-invert max-w-none text-text-muted space-y-6 leading-relaxed">
-          <p id="get-started">
-            Agents are able to make fewer, more precise tool calls with CoralOps than they do with data source MCP servers, CLI tools or API wrappers. For agent read tasks, SQL has a structural advantage when query complexity exceeds what a single API call can answer. It avoids pagination through large results, has cleaner, tabular responses, can bring back specific columns, and can correlate across sources more efficiently.
+          <h2 id="essence" className="text-2xl font-semibold text-text mt-12 mb-4">What is CoralOps?</h2>
+          <p>
+            Modern continuous delivery pipelines allow engineering teams to release changes faster than ever. However, ensuring release safety remains a manual and disjointed process. Developers must hop between dashboards—checking GitHub for pull request metadata, PagerDuty for active alerts, Sentry for fresh stack traces, and Statuspage for cloud infrastructure health—to make a rollout decision.
+          </p>
+          <p>
+            <strong>CoralOps resolves this complexity.</strong> It acts as an autonomous guardian that continuously evaluates release safety at the moment of flag toggling or system triggers. By using Coral to run unified SQL queries across live SaaS APIs, CoralOps makes instant, data-driven decisions to keep your production environment stable.
           </p>
 
-          <p id="why-coralops">
-            CoralOps supports a number of <span className="text-text border-b border-text/30 border-dashed pb-0.5 cursor-pointer hover:text-white transition-colors">popular data sources</span> bundled in, and you can easily extend it to accommodate others by writing your own <span className="text-text border-b border-text/30 border-dashed pb-0.5 cursor-pointer hover:text-white transition-colors">source specs</span>. You can run SQL from the <span className="text-text font-semibold">CLI</span> or through <span className="text-text font-semibold">MCP</span>. And everything is local; your data, credentials and usage history never leave your machine.
-          </p>
-          
-          <h2 id="benchmark" className="text-2xl font-semibold text-text mt-12 mb-4">Benchmark</h2>
+          <h2 id="capabilities" className="text-2xl font-semibold text-text mt-12 mb-4">Core Capabilities</h2>
+          <ul className="list-disc pl-5 space-y-3">
+            <li>
+              <strong className="text-text">Cross-Source Telemetry JOINs</strong>: Queries LaunchDarkly, GitHub, PagerDuty, Sentry, and Statuspage.io simultaneously in a single federated SQL statement.
+            </li>
+            <li>
+              <strong className="text-text">Deterministic Risk Scoring</strong>: Scores release risks from 0 to 100 based on weighted operational signals (such as PR size, error occurrence frequency, incident severity, and infrastructure outage impact).
+            </li>
+            <li>
+              <strong className="text-text">Autonomous Intervention & Rollbacks</strong>: Directly integrates with feature flagging platforms to autonomously disable risky flags and pause rollouts upon a <code>BLOCK</code> verdict—mitigating customer impact in seconds.
+            </li>
+            <li>
+              <strong className="text-text">AI-Powered Explainability</strong>: Combines structural risk telemetry with Large Language Models (LLMs) to automatically generate human-readable risk summaries, expediting engineering team triage.
+            </li>
+          </ul>
+
+          <h2 id="architecture-overview" className="text-2xl font-semibold text-text mt-12 mb-4">Operational Architecture</h2>
           <p>
-            When evaluating feature flags, speed is critical. CoralOps executes joined queries across LaunchDarkly, GitHub, Sentry, PagerDuty, and Statuspage in ~35ms, compared to the ~1200ms it would take a traditional Node.js agent to waterfall those API calls.
+            Under the hood, CoralOps leverages a federated database abstraction using <strong>Coral</strong>. Coral translates traditional API pagination, headers, and payload schemas into virtual, queryable tables. 
+          </p>
+          <p>
+            When a feature rollout is triggered, CoralOps compiles a single SQL query that joins these disconnected data sources. Rather than invoking sequential network calls, managing custom rate-limiters, and normalizing JSON payloads, Coral handles federated federation at the engine level, producing a unified risk decision.
           </p>
 
-          <h2 id="how-it-works" className="text-2xl font-semibold text-text mt-12 mb-4">How CoralOps works</h2>
+          <h2 id="performance-benchmark" className="text-2xl font-semibold text-text mt-12 mb-4">Performance Benchmark</h2>
           <p>
-            CoralOps uses a lightweight PostgreSQL-compatible wire protocol to expose your SaaS APIs as virtual tables. When an evaluation request comes in, CoralOps generates a single, deterministic SQL query that joins the required incident context and evaluates the risk purely on math and thresholds.
+            During flag evaluation, performance and low latency are critical. While a traditional agent waterfalling REST API calls sequentially across 5 separate platforms takes upwards of <strong>1,200ms</strong>, CoralOps aggregates and joins live data across LaunchDarkly, GitHub, Sentry, PagerDuty, and Statuspage in a blistering <strong>~35ms</strong>. This sub-100ms response time enables seamless, real-time safety gating at scale.
           </p>
         </div>
       </>
@@ -263,6 +284,7 @@ const DOCS_CONTENT: Record<string, {
     toc: [
       { id: 'statuspage-overview', title: 'Overview' },
       { id: 'statuspage-setup', title: 'Setting up Statuspage' },
+      { id: 'statuspage-yaml', title: 'The Source Specification (statuspage.yaml)' },
       { id: 'statuspage-tables', title: 'Available Tables' },
       { id: 'statuspage-optional', title: 'Optional Integration' },
     ],
@@ -276,8 +298,13 @@ const DOCS_CONTENT: Record<string, {
 
         <h2 id="statuspage-setup" className="text-2xl font-semibold text-text mt-12 mb-4">Setting up the Statuspage Integration</h2>
         <p>
-          The Statuspage integration uses a custom Coral source spec (<code>statuspage.yaml</code>) located in the project root.
-          It requires two environment variables in your <code>backend/.env</code> file:
+          Unlike built-in sources, Statuspage is integrated using Coral's custom DSL capability. To register this custom source in Coral, execute the following command from the <strong className="text-text">root directory</strong> of the project:
+        </p>
+        <TerminalBlock>
+          coral source add --file ./statuspage.yaml
+        </TerminalBlock>
+        <p>
+          Next, add the credentials and identifiers to your <code>backend/.env</code> file so that the risk engine can query the endpoints correctly:
         </p>
         <TerminalBlock>
           {'# Your Statuspage.io API key\nSTATUSPAGE_API_KEY=<your-api-key>\n\n# Your page ID (short alphanumeric, NOT subdomain)\nSTATUSPAGE_PAGE_ID=<your-page-id>'}
@@ -286,18 +313,29 @@ const DOCS_CONTENT: Record<string, {
           Find your API key at <strong className="text-text">manage.statuspage.io → click your avatar → API info</strong>.
           The page ID is also on that page under the "Page ID" field (e.g. <code>gytm4qzbx9t6</code>).
         </p>
-        <p>Once your variables are set, authenticate Coral with your Statuspage account:</p>
+        <p>Once your variables are set, authenticate Coral with your Statuspage account to complete the registration:</p>
         <TerminalBlock>
           coral auth statuspage
         </TerminalBlock>
 
-        <h2 id="statuspage-tables" className="text-2xl font-semibold text-text mt-12 mb-4">Available Tables</h2>
-        <p>The Statuspage source exposes the following virtual SQL tables:</p>
+        <h2 id="statuspage-yaml" className="text-2xl font-semibold text-text mt-12 mb-4">The Source Specification (statuspage.yaml)</h2>
+        <p>
+          The custom integration is completely defined by the <code>statuspage.yaml</code> file in your root folder. It utilizes Coral's HTTP backend to federate Statuspage.io's REST API directly into standard queryable SQL. Key configurations inside the spec include:
+        </p>
         <ul className="list-disc pl-5 space-y-2">
-          <li><code>statuspage.incidents</code> — Active (unresolved) incidents only. Ideal for real-time outage detection.</li>
-          <li><code>statuspage.all_incidents</code> — All incidents including resolved ones. Useful for historical analysis.</li>
+          <li><strong>Authentication</strong>: Securely injects your API key as an <code>Authorization: OAuth &lt;API_KEY&gt;</code> header on every request.</li>
+          <li><strong>Inputs</strong>: Requires <code>STATUSPAGE_API_KEY</code> (secret) and <code>STATUSPAGE_PAGE_ID</code> (variable).</li>
+          <li><strong>Endpoints</strong>: Dynamically maps queries to <code>https://api.statuspage.io/v1/pages/&lt;PAGE_ID&gt;/...</code> paths.</li>
+          <li><strong>Rate Limiting</strong>: Handles status code <code>420</code> (legacy) and <code>429</code> (standard) rate limits with native retries using the <code>Retry-After</code> header.</li>
+        </ul>
+
+        <h2 id="statuspage-tables" className="text-2xl font-semibold text-text mt-12 mb-4">Available Tables</h2>
+        <p>The Statuspage source exposes the following virtual SQL tables defined in the specification:</p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li><code>statuspage.incidents</code> — Active unresolved incidents only (monitoring, identified, or investigating).</li>
+          <li><code>statuspage.all_incidents</code> — Historical list of all incidents including resolved events.</li>
           <li><code>statuspage.scheduled_maintenances</code> — Upcoming and active maintenance windows.</li>
-          <li><code>statuspage.components</code> — Health status of individual service components.</li>
+          <li><code>statuspage.components</code> — Status and health of individual page components.</li>
         </ul>
         <p>Example query to check for active infrastructure outages alongside a flag evaluation:</p>
         <TerminalBlock>
